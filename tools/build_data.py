@@ -322,13 +322,14 @@ BILD = {
  '242': ('Colin Smith', 'CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/deed.de'),
 }
 
-# ---------------------------------------------------------------- genauere Koordinaten fuer grosse Maerkte
-KOORD = {
- '11': (52.5193, 13.4071), '17': (52.5170, 13.4020), '143': (52.5048, 13.3350), '213': (52.5219, 13.4132),
- '216': (52.5096, 13.3759), '217': (52.5390, 13.4130), '68': (52.5195, 13.2950), '242': (52.5370, 13.2040),
- '264': (52.5015, 13.3425), '215': (52.4740, 13.4440), '128': (52.4580, 13.2890), '273': (52.4706, 13.2627),
- '214': (52.5137, 13.3926),
-}
+# ---------------------------------------------------------------- Koordinaten
+# Seit 02.12.2026 steht die Lage jedes Marktes in tools/koordinaten.csv. Geprüft wurde sie gegen die
+# Marktseiten auf berlin.de und gegen OpenStreetMap (Nominatim). Der Ausgangsdatensatz lag bei vielen
+# Märkten Hunderte Meter daneben, einige Punkte lagen im Wasser. Die Spalte quelle nennt die Herkunft,
+# lat_alt und lng_alt halten die Lage fest, die die App bis dahin zeigte. Koordinaten aus OpenStreetMap
+# stehen unter der ODbL, © OpenStreetMap-Mitwirkende.
+KOORD = {r['id']: (float(r['lat']), float(r['lng']))
+         for r in csv.DictReader(open(APP / 'tools/koordinaten.csv', encoding='utf-8'), delimiter=';')}
 # Bezirk laut Postanschrift, wo die gerundeten Koordinaten knapp neben der Grenze liegen
 BEZIRK = {'231': 'Lichtenberg', '246': 'Treptow-Köpenick', '313': 'Treptow-Köpenick', '273': 'Steglitz-Zehlendorf'}
 

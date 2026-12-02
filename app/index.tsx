@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,10 +10,12 @@ import MarketList from '../src/components/MarketList';
 import MarketMap from '../src/components/MarketMap';
 import Skyline from '../src/components/Skyline';
 import WhenSheet from '../src/components/WhenSheet';
+import { MARKETS } from '../src/data';
 import { clock, dateShort, momentText, plural } from '../src/lib/format';
 import { extraFilterCount, isDefault } from '../src/lib/filter';
 import { BESTER_MOMENT, HAUPTSAISON_ENDE } from '../src/lib/saison';
 import { LOC_HELP, notify } from '../src/lib/notify';
+import { isEnded } from '../src/lib/time';
 import { useStore } from '../src/state/Store';
 import { colors, font, kopfHoehe } from '../src/theme';
 
@@ -40,6 +42,7 @@ export default function Home() {
   // eigener Zeitpunkt aus der Datums- und Uhrzeitwahl, alles außer „Heute“ ohne Uhrzeit
   const moment = w.kind === 'tag' && !isToday ? momentText(w.date, filters.time, now.date) : null;
   const extra = extraFilterCount(filters);
+  const vorbei = useMemo(() => MARKETS.filter((m) => isEnded(m, now)).length, [now]);
 
   const toggleWhen = (kind: 'jetzt' | 'heute' | 'wochenende') => {
     setSelectedId(null);
@@ -70,6 +73,10 @@ export default function Home() {
   }
   if (w.kind === 'wochenende') summary += ' am Wochenende';
   if (filters.radiusKm !== null) summary += `, bis ${filters.radiusKm} km`;
+  // Die Liste blendet Märkte aus, die schon vorbei sind. Ohne Filter nennt die Zeile deshalb auch, wie viele das
+  // sind. Sonst passt die Zahl nicht zu der Gesamtzahl auf der Infoseite und in „Saison in Zahlen“. Die geschützten
+  // Leerzeichen halten den Zusatz zusammen, wenn die Zeile bei 320 Punkt Breite oder großer Schrift umbricht.
+  if (isDefault(filters) && vorbei > 0) summary += `, ${vorbei}\u00a0schon\u00a0vorbei`;
 
   return (
     <View style={styles.screen}>
@@ -169,7 +176,7 @@ export default function Home() {
         </ScrollView>
 
         <View style={styles.summaryRow}>
-          <Text style={styles.summary} numberOfLines={1}>
+          <Text style={styles.summary} numberOfLines={2}>
             {summary}
           </Text>
           {!isDefault(filters) ? (
