@@ -59,6 +59,7 @@ Die Idee stammt von Eric Eren. Wer auf einem Weihnachtsmarkt steht und weiterzie
 - Daten und Texte in `src/data/markets.json`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Namensnennung: Senatsverwaltung für Wirtschaft, Energie und Betriebe (Ausgangsdatensatz unter CC BY), aufbereitet von der ODIS, ergänzt von Eric Eren.
 - Fotos in `assets/markets`: von Wikimedia Commons unter eigenen Lizenzen, siehe [BILDNACHWEIS.md](assets/markets/BILDNACHWEIS.md). Die MIT-Lizenz gilt für sie nicht.
 - Kartenmaterial im Web: © OpenStreetMap-Mitwirkende, Lizenz ODbL.
+- Koordinaten der Märkte in `tools/koordinaten.csv` und `src/data/markets.json`: am 02.12.2026 einzeln geprüft, mit den Marktseiten auf berlin.de und mit OpenStreetMap. Für Punkte aus OpenStreetMap gilt die ODbL, © OpenStreetMap-Mitwirkende. Die Spalte `quelle` nennt die Herkunft jedes Punktes.
 
 ## Fehler gefunden?
 

@@ -100,7 +100,9 @@ export default function Info() {
         Betriebe im <A url="https://daten.berlin.de">Berliner Open-Data-Portal</A>, aufbereitet von der{' '}
         <A url="https://github.com/technologiestiftung/weihnachtsmarktkarte">Open Data Informationsstelle Berlin (ODIS)</A>{' '}
         der Technologiestiftung Berlin. Eintrittspreise, Zeiten und Links wurden am {dateNum(STAND)} mit den Seiten der
-        Veranstalter, mit berlin.de und visitBerlin abgeglichen und ergänzt. Die Kurzbeschreibungen sind eigene Zusammenfassungen.
+        Veranstalter, mit berlin.de und visitBerlin abgeglichen und ergänzt. Die Kurzbeschreibungen sind eigene Zusammenfassungen. Die Lage der Märkte wurde am 02.12.2026 mit
+        berlin.de und OpenStreetMap geprüft. Koordinaten aus OpenStreetMap: ©{' '}
+        <A url="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</A>, Lizenz ODbL.
       </P>
       {IS_WEB ? (
         <P>
